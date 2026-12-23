@@ -1,0 +1,18 @@
+f main
+    rd n
+    a f, $fibonacci
+
+f fibonacci
+    a a, 0
+    a b, 1
+
+    a i, 0
+    wh i < n
+        a sum, a + b
+        a a, b
+        a b, sum
+
+        con output, a
+        a i, i + 1
+    >
+    ls output

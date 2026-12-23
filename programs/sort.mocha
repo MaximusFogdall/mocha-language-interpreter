@@ -1,0 +1,26 @@
+f main
+    rd size
+
+    a i, 0
+    wh i < size
+        rd item
+        con list, item
+        a i, i + 1
+    >
+    a s, $sort
+
+f sort
+    a j, 0
+
+    wh j < size
+        a i, 0
+        
+        wh i < size
+            if list:j < list:i
+                swp list, j, i
+            >
+            a i, i + 1
+        >
+        a j, j + 1
+    >
+    ls list

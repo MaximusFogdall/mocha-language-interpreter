@@ -1,0 +1,17 @@
+f main
+wh T
+    rd n
+    pr $fibbonacci
+>
+
+f fibbonacci
+if n < 1 | n = 1
+    r 1
+>
+if n > 1
+    a n, n - 1
+    a a, $fibbonacci
+    a n, n - 1
+    a b, $fibbonacci
+    r a + b
+>

@@ -1,0 +1,77 @@
+f main
+    rd n
+
+    a i, 2
+    a p, 2
+    a sqrt, $sqrt
+
+    wh -(i > n)
+        con num, i
+        a i, i + 1
+    >
+
+    a s, $sieve
+
+f sieve
+    a i, 2(p)
+    if p < sqrt + 1
+        wh -(i > n)
+            swp num, 0, i - 2
+            a num, -1
+            swp num, 0, i - 2
+            a i, i + p
+        >
+        a p, p + 1
+        a s, $sieve
+    >
+    a f, $final
+
+f final
+    a i, 0
+    wh i < n - 1
+        if -(num:i = -1)
+            con final, num:i 
+        >
+        a i, i + 1
+    >
+    ls final
+
+f sqrt
+    a i, 0
+    wh (i * i) < n
+        a i, i + 1
+    >
+
+    a up, i
+    a low, i - 1
+    a mid, (2(i) - 1) / 2
+
+    a i, 0
+    wh i < 20
+        a l_mid, (low + mid) / 2
+        a u_mid, (up + mid) / 2
+
+        a value, (l_mid * l_mid) - n
+        a a, $abs
+
+        a value, (u_mid * u_mid) - n
+        a b, $abs
+
+        if a > b
+            a low, mid
+            a mid, u_mid
+        >
+        if a < b | a = b
+            a up, mid
+            a mid, l_mid
+        >
+
+        a i, i + 1
+    >
+r mid
+
+f abs
+    if value < 0
+        r -value
+    >
+r value
